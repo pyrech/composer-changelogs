@@ -1,5 +1,9 @@
 # Changes between versions
 
+## Not released yet
+
+* Add support for PHP 8.6 ([#95](https://github.com/pyrech/composer-changelogs/pull/95))
+
 ## 2.3.0 (2026-12-04)
 
 * Add support for the new Bitbucket SSH host `ssh.bitbucket.org` ([#94](https://github.com/pyrech/composer-changelogs/pull/94))
