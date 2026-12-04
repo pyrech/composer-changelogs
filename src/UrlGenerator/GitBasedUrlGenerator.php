@@ -106,10 +106,14 @@ abstract class GitBasedUrlGenerator implements UrlGenerator
 
     /**
      * Transform an ssh git url into an http one.
+     *
+     * The ssh host may be a subdomain of the service domain, like
+     * ssh.bitbucket.org or ssh.github.com. An empty string is returned when
+     * the url format is not recognized.
      */
     private function transformSshUrlIntoHttp(string $url): string
     {
-        $pattern = '#git@' . $this->getDomain() . ':' . self::REGEX_USER . '/' . self::REGEX_REPOSITORY . '.git$#';
+        $pattern = '#git@(?:[\w.-]+\.)?' . preg_quote($this->getDomain(), '#') . ':' . self::REGEX_USER . '/' . self::REGEX_REPOSITORY . '\.git$#';
 
         if (preg_match($pattern, $url, $matches)) {
             return sprintf(
@@ -120,6 +124,6 @@ abstract class GitBasedUrlGenerator implements UrlGenerator
             );
         }
 
-        return $url;
+        return '';
     }
 }

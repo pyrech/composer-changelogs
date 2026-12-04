@@ -249,4 +249,35 @@ class GithubUrlGeneratorTest extends TestCase
             )
         );
     }
+
+    public function testItGeneratesCompareUrlsWithSshSubdomainSourceUrl()
+    {
+        $versionFrom = new Version('v1.0.0.0', 'v1.0.0', 'v1.0.0');
+        $versionTo = new Version('v1.0.1.0', 'v1.0.1', 'v1.0.1');
+
+        $this->assertSame(
+            'https://github.com/acme/repo/compare/v1.0.0...v1.0.1',
+            $this->SUT->generateCompareUrl(
+                'git@ssh.github.com:acme/repo.git',
+                $versionFrom,
+                'git@ssh.github.com:acme/repo.git',
+                $versionTo
+            )
+        );
+    }
+
+    public function testItDoesNotGenerateCompareUrlsForUnrecognizedSshSourceUrl()
+    {
+        $versionFrom = new Version('v1.0.0.0', 'v1.0.0', 'v1.0.0');
+        $versionTo = new Version('v1.0.1.0', 'v1.0.1', 'v1.0.1');
+
+        $this->assertFalse(
+            $this->SUT->generateCompareUrl(
+                'ssh://git@github.com/acme/repo.git',
+                $versionFrom,
+                'ssh://git@github.com/acme/repo.git',
+                $versionTo
+            )
+        );
+    }
 }

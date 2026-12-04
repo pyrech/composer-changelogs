@@ -232,4 +232,19 @@ class GitlabUrlGeneratorTest extends TestCase
             )
         );
     }
+
+    public function testItDoesNotGenerateCompareUrlsForUnrecognizedSshSourceUrl()
+    {
+        $versionFrom = new Version('v1.0.0.0', 'v1.0.0', 'v1.0.0');
+        $versionTo = new Version('v1.0.1.0', 'v1.0.1', 'v1.0.1');
+
+        $this->assertFalse(
+            $this->SUT->generateCompareUrl(
+                'ssh://git@gitlab.company.org/acme/repo.git',
+                $versionFrom,
+                'ssh://git@gitlab.company.org/acme/repo.git',
+                $versionTo
+            )
+        );
+    }
 }
