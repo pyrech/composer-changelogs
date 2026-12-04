@@ -23,7 +23,7 @@
         "composer/composer": "^2.9",
         "friendsofphp/php-cs-fixer": "^3.90",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0",
+        "phpunit/phpunit": "^13.4.8",
         "symfony/console": "^5.4.11 || ^6.0 || ^7.0"
     },
     "config": {
