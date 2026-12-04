@@ -16,13 +16,16 @@ use Composer\EventDispatcher\EventSubscriberInterface;
 use Composer\Installer\PackageEvent;
 use Composer\Installer\PackageEvents;
 use Composer\IO\IOInterface;
+use Composer\Plugin\Capability\CommandProvider as CommandProviderCapability;
+use Composer\Plugin\Capable;
 use Composer\Plugin\PluginInterface;
 use Composer\Script\ScriptEvents;
+use Pyrech\ComposerChangelogs\Command\CommandProvider;
 use Pyrech\ComposerChangelogs\Config\ConfigBuilder;
 use Pyrech\ComposerChangelogs\Config\ConfigLocator;
 use Pyrech\ComposerChangelogs\Model\Config;
 
-class ChangelogsPlugin implements PluginInterface, EventSubscriberInterface
+class ChangelogsPlugin implements PluginInterface, EventSubscriberInterface, Capable
 {
     public const EXTRA_KEY = 'composer-changelogs';
 
@@ -50,6 +53,13 @@ class ChangelogsPlugin implements PluginInterface, EventSubscriberInterface
 
     public function uninstall(Composer $composer, IOInterface $io): void
     {
+    }
+
+    public function getCapabilities(): array
+    {
+        return [
+            CommandProviderCapability::class => CommandProvider::class,
+        ];
     }
 
     public static function getSubscribedEvents(): array

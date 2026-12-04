@@ -23,6 +23,7 @@ use Composer\Installer\PackageEvents;
 use Composer\IO\BufferIO;
 use Composer\Package\Package;
 use Composer\Package\RootPackage;
+use Composer\Plugin\Capability\CommandProvider;
 use Composer\Plugin\PluginInterface;
 use Composer\Repository\CompositeRepository;
 use Composer\Repository\RepositoryInterface;
@@ -30,6 +31,7 @@ use Composer\Script\ScriptEvents;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Pyrech\ComposerChangelogs\ChangelogsPlugin;
+use Pyrech\ComposerChangelogs\Command\OutdatedCommand;
 use Pyrech\ComposerChangelogs\UrlGenerator\GitlabUrlGenerator;
 
 class ChangelogsPluginTest extends TestCase
@@ -99,6 +101,19 @@ class ChangelogsPluginTest extends TestCase
         $this->addComposerPlugin($plugin);
 
         $this->assertContains($plugin, $this->composer->getPluginManager()->getPlugins());
+    }
+
+    public function testItProvidesTheOutdatedCommand()
+    {
+        $plugin = new ChangelogsPlugin();
+
+        $this->addComposerPlugin($plugin);
+
+        $commandProvider = $this->composer->getPluginManager()->getPluginCapability($plugin, CommandProvider::class);
+
+        $this->assertInstanceOf(CommandProvider::class, $commandProvider);
+        $this->assertCount(1, $commandProvider->getCommands());
+        $this->assertInstanceOf(OutdatedCommand::class, $commandProvider->getCommands()[0]);
     }
 
     public function testItReceivesEvent()
