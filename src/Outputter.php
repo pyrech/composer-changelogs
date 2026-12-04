@@ -26,12 +26,16 @@ class Outputter
     /** @var OperationInterface[] */
     private array $operations;
 
+    private string $title;
+
     /**
      * @param OperationHandler[] $operationHandlers
      * @param UrlGenerator[]     $urlGenerators
+     * @param string             $title             The heading displayed above the list of operations
      */
-    public function __construct(array $operationHandlers, array $urlGenerators)
+    public function __construct(array $operationHandlers, array $urlGenerators, string $title = 'Changelogs summary:')
     {
+        $this->title = $title;
         $this->urlGenerators = $urlGenerators;
         $this->operationHandlers = $operationHandlers;
         $this->operations = [];
@@ -54,7 +58,7 @@ class Outputter
         if ($this->isEmpty()) {
             $output[] = '<fg=green>No changelogs summary</fg=green>';
         } else {
-            $output[] = '<fg=green>Changelogs summary:</fg=green>';
+            $output[] = sprintf('<fg=green>%s</fg=green>', $this->title);
 
             foreach ($this->operations as $operation) {
                 $this->createOperationOutput($output, $operation);
