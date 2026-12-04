@@ -1,5 +1,13 @@
 # Changes between versions
 
+## 2.3.0 (2026-12-04)
+
+* Add support for the new Bitbucket SSH host `ssh.bitbucket.org` ([#94](https://github.com/pyrech/composer-changelogs/pull/94))
+* Skip compare urls for unrecognized SSH source urls instead of building broken ones ([#94](https://github.com/pyrech/composer-changelogs/pull/94))
+* Fix class preloading on plugin activation ([#86](https://github.com/pyrech/composer-changelogs/pull/86))
+* Escape the `commit-bin-file` path and report the exit code of the commit command ([#87](https://github.com/pyrech/composer-changelogs/pull/87))
+* Drop support for the Composer 1 plugin API ([#87](https://github.com/pyrech/composer-changelogs/pull/87))
+
 ## 2.2.0 (2025-11-27)
 
 * Drop support for PHP < 8.1
