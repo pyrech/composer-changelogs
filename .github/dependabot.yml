@@ -4,7 +4,14 @@ updates:
       directory: /
       schedule:
           interval: monthly
+      groups:
+          github-actions:
+              patterns: ['*']
     - package-ecosystem: composer
       directory: /
       schedule:
           interval: monthly
+      versioning-strategy: widen
+      groups:
+          composer:
+              patterns: ['*']
