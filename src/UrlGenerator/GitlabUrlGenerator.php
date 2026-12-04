@@ -38,6 +38,9 @@ class GitlabUrlGenerator extends GitBasedUrlGenerator
         $sourceUrlFrom = $this->generateBaseUrl($sourceUrlFrom);
         $sourceUrlTo = $this->generateBaseUrl($sourceUrlTo);
 
+        if (!$sourceUrlFrom || !$sourceUrlTo) {
+            return false;
+        }
         if ($sourceUrlFrom !== $sourceUrlTo) {
             // Comparison across forks is not supported
             return false;

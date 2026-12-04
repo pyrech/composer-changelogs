@@ -31,6 +31,9 @@ class BitbucketUrlGenerator extends GitBasedUrlGenerator
         $sourceUrlFrom = $this->generateBaseUrl($sourceUrlFrom);
         $sourceUrlTo = $this->generateBaseUrl($sourceUrlTo);
 
+        if (!$sourceUrlFrom || !$sourceUrlTo) {
+            return false;
+        }
         // Check if comparison across forks is needed
         if ($sourceUrlFrom !== $sourceUrlTo) {
             $repositoryFrom = $this->extractRepositoryInformation($sourceUrlFrom);
