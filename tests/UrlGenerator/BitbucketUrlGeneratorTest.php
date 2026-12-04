@@ -30,6 +30,7 @@ class BitbucketUrlGeneratorTest extends TestCase
         $this->assertTrue($this->SUT->supports('https://bitbucket.org/mailchimp/mandrill-api-php.git'));
         $this->assertTrue($this->SUT->supports('https://bitbucket.org/rogoOOS/rog'));
         $this->assertTrue($this->SUT->supports('git@bitbucket.org:private/repo.git'));
+        $this->assertTrue($this->SUT->supports('git@ssh.bitbucket.org:private/repo.git'));
     }
 
     public function testItDoesNotSupportNonBitbucketUrls()
@@ -217,6 +218,33 @@ class BitbucketUrlGeneratorTest extends TestCase
             $this->SUT->generateReleaseUrl(
                 null,
                 new Version('v1.0.1.0', 'v1.0.1', 'v1.0.1')
+            )
+        );
+    }
+
+    public function testItGeneratesCompareUrlsWithSshSubdomainSourceUrl()
+    {
+        $versionFrom = new Version('v1.0.0.0', 'v1.0.0', 'v1.0.0');
+        $versionTo = new Version('v1.0.1.0', 'v1.0.1', 'v1.0.1');
+
+        $this->assertSame(
+            'https://bitbucket.org/acme/repo/branches/compare/v1.0.1%0Dv1.0.0',
+            $this->SUT->generateCompareUrl(
+                'git@ssh.bitbucket.org:acme/repo.git',
+                $versionFrom,
+                'git@ssh.bitbucket.org:acme/repo.git',
+                $versionTo
+            )
+        );
+
+        // The installed package may still reference the former ssh host
+        $this->assertSame(
+            'https://bitbucket.org/acme/repo/branches/compare/v1.0.1%0Dv1.0.0',
+            $this->SUT->generateCompareUrl(
+                'git@bitbucket.org:acme/repo.git',
+                $versionFrom,
+                'git@ssh.bitbucket.org:acme/repo.git',
+                $versionTo
             )
         );
     }
