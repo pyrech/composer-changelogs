@@ -34,6 +34,18 @@ If you no longer want to display summary, you can either:
 - run your Composer command with the option `--no-plugins`
 - uninstall the package
 
+### Preview the changelogs of outdated packages
+
+The `changelogs:outdated` command displays the same summary for the packages
+that could be updated, without running `composer update`:
+
+```shell
+composer changelogs:outdated
+```
+
+Add the `--direct` (or `-D`) option to only list the packages directly required
+by your `composer.json`.
+
 ## Further documentation
 
 Here is some documentation about the project:

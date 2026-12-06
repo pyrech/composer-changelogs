@@ -54,6 +54,21 @@ class Factory
     }
 
     /**
+     * Creates the outputter used by the changelogs:outdated command, where
+     * nothing has been updated yet.
+     *
+     * @param string[] $gitlabHosts
+     */
+    public static function createOutdatedOutputter(array $gitlabHosts = []): Outputter
+    {
+        return new Outputter(
+            [new UpdateHandler('can be updated')],
+            self::createUrlGenerators($gitlabHosts),
+            'Outdated packages:'
+        );
+    }
+
+    /**
      * @param string[] $gitlabHosts
      */
     public static function createOutputter(array $gitlabHosts = []): Outputter

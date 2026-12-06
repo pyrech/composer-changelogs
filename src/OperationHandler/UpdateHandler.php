@@ -19,6 +19,13 @@ use Pyrech\ComposerChangelogs\UrlGenerator\UrlGenerator;
 
 class UpdateHandler implements OperationHandler
 {
+    /**
+     * @param string $action The verb displayed between the package name and the versions
+     */
+    public function __construct(private string $action = 'updated')
+    {
+    }
+
     public function supports(OperationInterface $operation): bool
     {
         return $operation instanceof UpdateOperation;
@@ -55,7 +62,7 @@ class UpdateHandler implements OperationHandler
             $targetPackage->getFullPrettyVersion()
         );
 
-        $action = 'updated';
+        $action = $this->action;
 
         if (Comparator::greaterThan($versionFrom->getName(), $versionTo->getName())) {
             $action = 'downgraded';
